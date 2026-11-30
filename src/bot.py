@@ -1,5 +1,5 @@
-from sonarr import SonarrClient
-from radarr import RadarrClient
+from src.sonarr import SonarrClient
+from src.radarr import RadarrClient
 from telegram.ext import ApplicationBuilder
 from handlers.movies import (
     movie_conv_handler,
@@ -25,7 +25,7 @@ from handlers.misc import (
     edit_quota_handler,
     error_handler,
 )
-from constants import (
+from src.constants import (
     BOT_TOKEN,
     RADARR_API_KEY,
     RADARR_HOST,
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     application.add_handler(set_role_handler)
     application.add_handler(edit_quota_handler)
     application.add_handler(notif_handler)
-    #application.add_error_handler(error_handler)
+    application.add_error_handler(error_handler)
 
     application.add_handler(unknown_handler)
     print("done! \nBot is now running")
